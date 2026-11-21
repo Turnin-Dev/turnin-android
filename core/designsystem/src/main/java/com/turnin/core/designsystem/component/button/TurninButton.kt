@@ -34,22 +34,22 @@ enum class TurninButtonStyle(
         height = 40.dp,
         cornerRadius = 8.dp,
         iconSize = 20.dp,
-        paddingValues = PaddingValues(horizontal = 20.dp, vertical = 9.dp),
+        paddingValues = PaddingValues(horizontal = 20.dp, vertical = 8.5.dp),
         innerPadding = 10.dp,
     ),
     Small(
-        height = 32.dp,
+        height = 34.dp,
         cornerRadius = 6.dp,
         iconSize = 16.dp,
         paddingValues = PaddingValues(horizontal = 14.dp, vertical = 7.dp),
-        innerPadding = 8.dp,
+        innerPadding = 10.dp,
     ),
     Tiny(
-        height = 25.dp,
+        height = 30.dp,
         cornerRadius = 6.dp,
         iconSize = 13.dp,
-        paddingValues = PaddingValues(horizontal = 12.dp, vertical = 7.dp),
-        innerPadding = 5.dp,
+        paddingValues = PaddingValues(horizontal = 12.dp, vertical = 6.5.dp),
+        innerPadding = 10.dp,
     ),
 }
 
