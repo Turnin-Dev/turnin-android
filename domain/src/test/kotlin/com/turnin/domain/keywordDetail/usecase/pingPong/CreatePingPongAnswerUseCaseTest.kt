@@ -1,4 +1,4 @@
-package com.turnin.domain.keywordDetail.usecase
+package com.turnin.domain.keywordDetail.usecase.pingPong
 
 import com.turnin.core.domain.common.Result
 import com.turnin.core.domain.common.error.CommonErrorType
