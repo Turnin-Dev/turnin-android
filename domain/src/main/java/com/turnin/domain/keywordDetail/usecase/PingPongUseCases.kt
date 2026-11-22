@@ -1,4 +1,4 @@
-package com.turnin.domain.pingPong.usecase
+package com.turnin.domain.keywordDetail.usecase
 
 import javax.inject.Inject
 

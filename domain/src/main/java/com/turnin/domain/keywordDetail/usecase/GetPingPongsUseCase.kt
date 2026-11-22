@@ -1,4 +1,4 @@
-package com.turnin.domain.pingPong.usecase
+package com.turnin.domain.keywordDetail.usecase
 
 import androidx.paging.PagingData
 import com.turnin.core.domain.model.UserKeywordId

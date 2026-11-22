@@ -1,11 +1,11 @@
-package com.turnin.domain.pingPong.usecase
+package com.turnin.domain.keywordDetail.usecase
 
 import com.turnin.core.domain.common.Result
 import com.turnin.core.domain.common.error.CommonErrorType
 import com.turnin.core.domain.common.error.ContractErrorCode
 import com.turnin.core.domain.model.PingPongId
 import com.turnin.core.domain.pingPong.repository.PingPongRepository
-import com.turnin.domain.pingPong.error.PingPongErrorType
+import com.turnin.domain.keywordDetail.error.PingPongErrorType
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.flowOf
