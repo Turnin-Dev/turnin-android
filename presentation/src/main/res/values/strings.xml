@@ -155,6 +155,10 @@
     <string name="ping_pong_question_not_found">삭제되었거나 볼 수 없는 질문입니다.</string>
     <string name="ping_pong_too_many_questions">질문을 너무 자주 작성하고 있어요. 잠시 후 다시 시도해주세요.</string>
     <string name="ping_pong_error_unexpected">핑퐁에 문제가 발생했습니다. 다시 시도해주세요.</string>
+    <!-- PingPong Input -->
+    <string name="ping_pong_input_placeholder_question">질문을 남겨보세요</string>
+    <string name="ping_pong_input_placeholder_answer">답변을 남겨주세요</string>
+    <string name="ping_pong_input_btn_send">보내기</string>
 
     <!-- Report -->
     <string name="report_block_modal_report">신고</string>
