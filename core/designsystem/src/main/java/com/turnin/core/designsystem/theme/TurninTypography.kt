@@ -14,12 +14,24 @@ import androidx.compose.ui.unit.sp
 import com.turnin.core.designsystem.R
 
 /**
+ * **Turnin Typography**
+ *
  * - `Display`: 광고 및 크게 공지할 때 사용한다.
  * - `Title`: 페이지 제목 및 큰 대목에 사용한다.
  * - `Headline`: 콘텐츠를 설명하는데 사용한다.
  * - `Body`: 본문에 사용한다.
  * - `Label`: 부가 설명에 사용한다.
  * - `Caption`: 작은 요소 안에서 사용한다.
+ *
+ * **참고 사항**
+ *
+ * Figma 시안과의 자간 차이:
+ *
+ * 기본값(TextMotion.Static)은 픽셀 정렬과 힌팅으로 인해 Figma보다 뒤로 갈수록 간격이 좁게 렌더링될 수 있음.
+ * 시안과 맞추려면 `textMotion = TextMotion.Animated`를 적용하면 되지만, 저밀도 화면 선명도 유지를 위해 기본값 유지.
+ *
+ * (자세한 내용은 [Why text gets jittery when scaled on Android](https://halilibo.com/2024/why-text-gets-jittery-when-scaled-on-android.html)
+ * 글 참고)
  */
 @Immutable
 data class TurninTypography(

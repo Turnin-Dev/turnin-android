@@ -159,6 +159,9 @@
     <string name="ping_pong_input_placeholder_question">질문을 남겨보세요</string>
     <string name="ping_pong_input_placeholder_answer">답변을 남겨주세요</string>
     <string name="ping_pong_input_btn_send">보내기</string>
+    <string name="ping_pong_item_question_badge">Q</string>
+    <string name="ping_pong_item_avatar_content_desc">프로필 사진</string>
+    <string name="ping_pong_item_btn_more">더보기</string>
 
     <!-- Report -->
     <string name="report_block_modal_report">신고</string>
