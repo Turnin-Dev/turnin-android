@@ -9,6 +9,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.staticCompositionLocalOf
 
+private val LocalIsDarkTheme = staticCompositionLocalOf { false }
 private val LocalColorScheme = staticCompositionLocalOf { turninLightColor }
 private val LocalTypography = staticCompositionLocalOf { TurninTypography() }
 private val LocalShape = staticCompositionLocalOf { TurninShape() }
@@ -16,6 +17,17 @@ private val LocalTransition = staticCompositionLocalOf { TurninTransition() }
 
 @Stable
 object TurninTheme {
+    /**
+     * 현재 적용된 테마의 다크모드 여부
+     *
+     * OS 설정이 아닌 [TurninAppTheme]에 전달된 값을 따른다.
+     * 앱 내 테마 설정과 어긋나지 않도록 컴포넌트에서는 `isSystemInDarkTheme()` 대신 이 값을 사용한다.
+     */
+    val isDarkTheme: Boolean
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalIsDarkTheme.current
+
     val colorScheme: TurninColor
         @Composable
         @ReadOnlyComposable
@@ -68,6 +80,7 @@ fun TurninAppTheme(
 
     @OptIn(ExperimentalMaterial3Api::class)
     CompositionLocalProvider(
+        LocalIsDarkTheme provides darkTheme,
         LocalColorScheme provides colorScheme,
         LocalTypography provides typography,
         LocalShape provides TurninShape(),
