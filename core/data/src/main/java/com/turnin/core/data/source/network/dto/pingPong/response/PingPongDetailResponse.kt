@@ -9,12 +9,14 @@ import com.turnin.core.domain.pingPong.model.PingPongDetail
  * @property pingPong 핑퐁
  * @property questioner 질문자 정보
  * @property answer 답변 (답변이 없거나 숨김 처리된 경우 `null`)
+ * @property isAnswerHidden 답변 숨김 여부
  */
 @JsonClass(generateAdapter = true)
 data class PingPongDetailResponse(
     val pingPong: PingPongResponse,
     val questioner: PingPongQuestionerResponse,
     val answer: PingPongAnswerResponse?,
+    val isAnswerHidden: Boolean,
 )
 
 fun PingPongDetailResponse.toDomainModel(): PingPongDetail =
@@ -22,4 +24,5 @@ fun PingPongDetailResponse.toDomainModel(): PingPongDetail =
         pingPong = pingPong.toDomainModel(),
         questioner = questioner.toDomainModel(),
         answer = answer?.toDomainModel(),
+        isAnswerHidden = isAnswerHidden,
     )
