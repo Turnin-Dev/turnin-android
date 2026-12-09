@@ -162,6 +162,12 @@
     <string name="ping_pong_item_question_badge">Q</string>
     <string name="ping_pong_item_avatar_content_desc">프로필 사진</string>
     <string name="ping_pong_item_btn_more">더보기</string>
+    <string name="ping_pong_item_answer_badge">A</string>
+    <string name="ping_pong_item_answer_pending">답변 남기기</string>
+    <string name="ping_pong_item_answer_writing">답변 작성 중…</string>
+    <string name="ping_pong_item_answer_my_answer">내 답변</string>
+    <string name="ping_pong_item_answer_keyword_author">키워드 작성자</string>
+    <string name="ping_pong_item_answer_hidden">신고가 누적되었거나 숨김 처리된 답변입니다.</string>
 
     <!-- Report -->
     <string name="report_block_modal_report">신고</string>
