@@ -44,6 +44,7 @@ import kotlin.math.PI
  * 핑퐁 아이템, 핑퐁 질문과 답변을 한 쌍으로 한다.
  *
  * @param pingPongDetail 핑퐁 상세 정보
+ * @param isAnswering 이 핑퐁에 답변을 작성 중인지 여부 (화면 상태, true이면 [AnswerState.Pending]을 [AnswerState.Writing]으로 표시)
  * @param onAnswerClick 답변 남기기 클릭 시 콜백 ([AnswerState.Pending]에서만 사용)
  * @param onQuestionMoreClick 질문의 더보기 버튼 클릭 시 콜백
  * @param onAnswerMoreClick 답변의 더보기 버튼 클릭 시 콜백 ([AnswerState.Answered]에서만 사용)
@@ -52,6 +53,7 @@ import kotlin.math.PI
 @Composable
 internal fun PingPongItem(
     pingPongDetail: UiPingPongDetail,
+    isAnswering: Boolean,
     onAnswerClick: () -> Unit,
     onQuestionMoreClick: () -> Unit,
     onAnswerMoreClick: () -> Unit,
@@ -75,13 +77,21 @@ internal fun PingPongItem(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(start = QuestionAvatarSize + QuestionAvatarGap),
-                state = answerState,
+                state = answerState.withAnswering(isAnswering),
                 onAnswerClick = onAnswerClick,
                 onMoreClick = onAnswerMoreClick,
             )
         }
     }
 }
+
+/**
+ * 서버 데이터 기준 답변 상태에 화면 상태(답변 작성 중 여부)를 반영한 표시용 상태를 반환한다.
+ *
+ * 작성 중 상태는 서버 데이터가 아닌 화면 상태이므로 모델에 두지 않고, 모델 복사 없이 여기서만 결정한다.
+ */
+private fun AnswerState.withAnswering(isAnswering: Boolean): AnswerState =
+    if (isAnswering && this is AnswerState.Pending) AnswerState.Writing else this
 
 /**
  * 핑퐁 질문
@@ -459,6 +469,7 @@ private fun PingPongItemComparePreview() {
         PingPongItem(
             modifier = Modifier.width(292.5.dp),
             pingPongDetail = previewPingPongDetail(answerState = AnswerState.Pending),
+            isAnswering = false,
             onAnswerClick = {},
             onQuestionMoreClick = {},
             onAnswerMoreClick = {},
@@ -468,17 +479,18 @@ private fun PingPongItemComparePreview() {
 
 @Composable
 private fun PingPongItemPreviewContent(isDarkTheme: Boolean) {
+    // 핑퐁 상세 정보 to 답변 작성 중 여부
     val pingPongDetails = listOf(
         // 키워드 작성자 시점
-        previewPingPongDetail(answerState = AnswerState.Pending),
-        previewPingPongDetail(answerState = AnswerState.Writing),
+        previewPingPongDetail(answerState = AnswerState.Pending) to false,
+        previewPingPongDetail(answerState = AnswerState.Pending) to true,
         previewPingPongDetail(
             answerState = AnswerState.Answered(
                 isMyAnswer = true,
                 elapsedTime = "2분 전",
                 content = "SNS에서 우연히 보고\n계속 눈에 밟혀서 파봤어요.",
             ),
-        ),
+        ) to false,
         // 타인 시점
         previewPingPongDetail(
             answerState = AnswerState.Answered(
@@ -486,9 +498,9 @@ private fun PingPongItemPreviewContent(isDarkTheme: Boolean) {
                 elapsedTime = "2분 전",
                 content = "SNS에서 우연히 보고\n계속 눈에 밟혀서 파봤어요.",
             ),
-        ),
-        previewPingPongDetail(answerState = AnswerState.Hidden),
-        previewPingPongDetail(answerState = null),
+        ) to false,
+        previewPingPongDetail(answerState = AnswerState.Hidden) to false,
+        previewPingPongDetail(answerState = null) to false,
     )
 
     TurninAppTheme(darkTheme = isDarkTheme) {
@@ -496,10 +508,11 @@ private fun PingPongItemPreviewContent(isDarkTheme: Boolean) {
             modifier = Modifier.padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(32.dp),
         ) {
-            pingPongDetails.forEach { pingPongDetail ->
+            pingPongDetails.forEach { (pingPongDetail, isAnswering) ->
                 PingPongItem(
                     modifier = Modifier.fillMaxWidth(),
                     pingPongDetail = pingPongDetail,
+                    isAnswering = isAnswering,
                     onAnswerClick = {},
                     onQuestionMoreClick = {},
                     onAnswerMoreClick = {},
