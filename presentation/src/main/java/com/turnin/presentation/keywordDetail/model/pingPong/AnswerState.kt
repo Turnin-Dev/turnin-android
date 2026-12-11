@@ -1,19 +1,19 @@
-package com.turnin.presentation.keywordDetail.model
+package com.turnin.presentation.keywordDetail.model.pingPong
 
 /**
  * 핑퐁 답변의 표시 상태
  *
  * 질문자·다른 사용자(Viewer)에게 답변이 없는 경우는 답변 영역 자체를 표시하지 않으므로 상태로 두지 않고 `null`로 표현한다.
  */
-sealed interface UiAnswerState {
+sealed interface AnswerState {
     /** 질문에 대한 답변이 없는 경우 (키워드 작성자가 아직 답변을 하지 않은 상태) */
-    data object Pending : UiAnswerState
+    data object Pending : AnswerState
 
     /** 키워드 작성자가 답변을 작성 중인 질문 */
-    data object Writing : UiAnswerState
+    data object Writing : AnswerState
 
     /** 신고 누적 등으로 숨김 처리된 답변 (삭제·신고 대상이 아니므로 더보기 버튼을 두지 않는다) */
-    data object Hidden : UiAnswerState
+    data object Hidden : AnswerState
 
     /**
      * 답변이 달린 질문
@@ -26,5 +26,5 @@ sealed interface UiAnswerState {
         val isMyAnswer: Boolean,
         val elapsedTime: String,
         val content: String,
-    ) : UiAnswerState
+    ) : AnswerState
 }

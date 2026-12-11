@@ -34,18 +34,53 @@ import com.turnin.core.designsystem.util.click.clickableSingle
 import com.turnin.core.designsystem.util.icon.More
 import com.turnin.core.designsystem.util.icon.TurninIcons
 import com.turnin.presentation.R
-import com.turnin.presentation.keywordDetail.model.UiAnswerState
+import com.turnin.presentation.keywordDetail.model.pingPong.AnswerState
+import com.turnin.presentation.keywordDetail.model.pingPong.UiPingPong
+import com.turnin.presentation.keywordDetail.model.pingPong.UiPingPongDetail
+import com.turnin.presentation.keywordDetail.model.pingPong.UiPingPongQuestioner
 import kotlin.math.PI
 
 /**
  * 핑퐁 아이템, 핑퐁 질문과 답변을 한 쌍으로 한다.
  *
+ * @param pingPongDetail 핑퐁 상세 정보
+ * @param onAnswerClick 답변 남기기 클릭 시 콜백 ([AnswerState.Pending]에서만 사용)
+ * @param onQuestionMoreClick 질문의 더보기 버튼 클릭 시 콜백
+ * @param onAnswerMoreClick 답변의 더보기 버튼 클릭 시 콜백 ([AnswerState.Answered]에서만 사용)
  * @param modifier [Modifier]
  */
 @Composable
 internal fun PingPongItem(
+    pingPongDetail: UiPingPongDetail,
+    onAnswerClick: () -> Unit,
+    onQuestionMoreClick: () -> Unit,
+    onAnswerMoreClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(ItemGap),
+    ) {
+        Question(
+            modifier = Modifier.fillMaxWidth(),
+            profileImageUrl = pingPongDetail.questioner.profileImageUrl,
+            userName = pingPongDetail.questioner.userName,
+            elapsedTime = pingPongDetail.pingPong.createdAt,
+            content = pingPongDetail.pingPong.question,
+            onMoreClick = onQuestionMoreClick,
+        )
+        // 답변 영역을 표시하지 않는 경우(타인 시점에서 답변 없음)는 null
+        pingPongDetail.answerState?.let { answerState ->
+            Answer(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = QuestionAvatarSize + QuestionAvatarGap),
+                state = answerState,
+                onAnswerClick = onAnswerClick,
+                onMoreClick = onAnswerMoreClick,
+            )
+        }
+    }
 }
 
 /**
@@ -116,40 +151,40 @@ private fun Question(
  * 핑퐁 답변
  *
  * @param state 답변 표시 상태
- * @param onAnswerClick 답변 남기기 클릭 시 콜백 ([UiAnswerState.Pending]에서만 사용)
- * @param onMoreClick 더보기 버튼 클릭 시 콜백 ([UiAnswerState.Answered]에서만 사용)
+ * @param onAnswerClick 답변 남기기 클릭 시 콜백 ([AnswerState.Pending]에서만 사용)
+ * @param onMoreClick 더보기 버튼 클릭 시 콜백 ([AnswerState.Answered]에서만 사용)
  * @param modifier [Modifier]
  */
 @Composable
 private fun Answer(
-    state: UiAnswerState,
+    state: AnswerState,
     onAnswerClick: () -> Unit,
     onMoreClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     when (state) {
-        UiAnswerState.Pending -> PingPongHeader(
+        AnswerState.Pending -> PingPongHeader(
             modifier = modifier.clickableSingle(role = Role.Button, onClick = onAnswerClick),
             badge = { PendingAnswerBadge() },
             title = stringResource(R.string.ping_pong_item_answer_pending),
             titleColor = TurninTheme.colorScheme.primary,
         )
 
-        UiAnswerState.Writing -> PingPongHeader(
+        AnswerState.Writing -> PingPongHeader(
             modifier = modifier,
             badge = { AnswerBadge() },
             title = stringResource(R.string.ping_pong_item_answer_writing),
             titleColor = TurninTheme.colorScheme.textAssist,
         )
 
-        UiAnswerState.Hidden -> Text(
+        AnswerState.Hidden -> Text(
             modifier = modifier,
             text = stringResource(R.string.ping_pong_item_answer_hidden),
             style = TurninTheme.typography.body3,
             color = TurninTheme.colorScheme.textAssist2,
         )
 
-        is UiAnswerState.Answered -> AnsweredContent(
+        is AnswerState.Answered -> AnsweredContent(
             modifier = modifier,
             state = state,
             onMoreClick = onMoreClick,
@@ -166,7 +201,7 @@ private fun Answer(
  */
 @Composable
 private fun AnsweredContent(
-    state: UiAnswerState.Answered,
+    state: AnswerState.Answered,
     onMoreClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -384,6 +419,9 @@ private fun MoreButton(
 private val QuestionAvatarSize = 32.dp
 private val QuestionAvatarGap = 10.dp
 
+// 질문과 답변 사이 간격
+private val ItemGap = 16.dp
+
 // 헤더와 본문 사이 간격 (질문·답변 공통)
 private val ContentGap = 6.dp
 private val BadgeSize = 20.dp
@@ -400,6 +438,93 @@ private val MoreIconTopPadding = (HeaderHeight - MoreIconSize.size) / 2
 private const val MORE_ICON_ROTATION_DEGREES = 90f
 
 // ------------------------------ Preview ------------------------------
+
+@Preview(showBackground = true)
+@Composable
+private fun PingPongItemPreview() {
+    PingPongItemPreviewContent(isDarkTheme = false)
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFF1A1A1A)
+@Composable
+private fun PingPongItemDarkPreview() {
+    PingPongItemPreviewContent(isDarkTheme = true)
+}
+
+// 디자인 시안과 직접 비교하는 용
+@Preview(showBackground = true)
+@Composable
+private fun PingPongItemComparePreview() {
+    TurninAppTheme {
+        PingPongItem(
+            modifier = Modifier.width(292.5.dp),
+            pingPongDetail = previewPingPongDetail(answerState = AnswerState.Pending),
+            onAnswerClick = {},
+            onQuestionMoreClick = {},
+            onAnswerMoreClick = {},
+        )
+    }
+}
+
+@Composable
+private fun PingPongItemPreviewContent(isDarkTheme: Boolean) {
+    val pingPongDetails = listOf(
+        // 키워드 작성자 시점
+        previewPingPongDetail(answerState = AnswerState.Pending),
+        previewPingPongDetail(answerState = AnswerState.Writing),
+        previewPingPongDetail(
+            answerState = AnswerState.Answered(
+                isMyAnswer = true,
+                elapsedTime = "2분 전",
+                content = "SNS에서 우연히 보고\n계속 눈에 밟혀서 파봤어요.",
+            ),
+        ),
+        // 타인 시점
+        previewPingPongDetail(
+            answerState = AnswerState.Answered(
+                isMyAnswer = false,
+                elapsedTime = "2분 전",
+                content = "SNS에서 우연히 보고\n계속 눈에 밟혀서 파봤어요.",
+            ),
+        ),
+        previewPingPongDetail(answerState = AnswerState.Hidden),
+        previewPingPongDetail(answerState = null),
+    )
+
+    TurninAppTheme(darkTheme = isDarkTheme) {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(32.dp),
+        ) {
+            pingPongDetails.forEach { pingPongDetail ->
+                PingPongItem(
+                    modifier = Modifier.fillMaxWidth(),
+                    pingPongDetail = pingPongDetail,
+                    onAnswerClick = {},
+                    onQuestionMoreClick = {},
+                    onAnswerMoreClick = {},
+                )
+            }
+        }
+    }
+}
+
+private fun previewPingPongDetail(answerState: AnswerState?) = UiPingPongDetail(
+    pingPong = UiPingPong(
+        id = 1L,
+        userKeywordId = 1L,
+        questionerId = 2L,
+        question = "입문자가 보기 좋은 자료가 있을까요?",
+        createdAt = "12분 전",
+        updatedAt = "12분 전",
+    ),
+    questioner = UiPingPongQuestioner(
+        userId = 2L,
+        userName = "mint_cho",
+        profileImageUrl = null,
+    ),
+    answerState = answerState,
+)
 
 @Preview(showBackground = true)
 @Composable
@@ -475,7 +600,7 @@ private fun AnswerComparePreview() {
     TurninAppTheme {
         Answer(
             modifier = Modifier.width(301.dp),
-            state = UiAnswerState.Answered(
+            state = AnswerState.Answered(
                 isMyAnswer = false,
                 elapsedTime = "2분 전",
                 content = "SNS에서 우연히 보고\n계속 눈에 밟혀서 파봤어요.",
@@ -489,15 +614,15 @@ private fun AnswerComparePreview() {
 @Composable
 private fun AnswerPreviewContent(isDarkTheme: Boolean) {
     val states = listOf(
-        UiAnswerState.Pending,
-        UiAnswerState.Writing,
-        UiAnswerState.Hidden,
-        UiAnswerState.Answered(
+        AnswerState.Pending,
+        AnswerState.Writing,
+        AnswerState.Hidden,
+        AnswerState.Answered(
             isMyAnswer = false,
             elapsedTime = "2분 전",
             content = "SNS에서 우연히 보고\n계속 눈에 밟혀서 파봤어요.",
         ),
-        UiAnswerState.Answered(
+        AnswerState.Answered(
             isMyAnswer = true,
             elapsedTime = "2분 전",
             content = "답변 내용이 길어지면 여러 줄로 표시돼요. 더보기 버튼은 별도 열에 있어서 답변 내용과 겹치지 않아요.",
