@@ -21,7 +21,7 @@ import com.turnin.core.designsystem.theme.TurninAppTheme
 @Preview(showBackground = true)
 @Composable
 private fun TurninModalWrapperPreview() {
-    var isOpen by remember { mutableStateOf(false) }
+    var isOpen by remember { mutableStateOf(true) }
 
     TurninAppTheme {
         Box(Modifier.fillMaxSize()) {

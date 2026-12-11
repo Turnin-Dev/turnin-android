@@ -15,6 +15,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.turnin.core.designsystem.theme.TurninAppTheme
 import com.turnin.core.designsystem.theme.TurninTheme
 import com.turnin.core.designsystem.util.icon.Exclamation
@@ -72,7 +73,7 @@ fun EmptyGuidance(
             title?.let {
                 Text(
                     text = it,
-                    style = TurninTheme.typography.headline3,
+                    style = TurninTheme.typography.headline4,
                     fontWeight = FontWeight.SemiBold,
                     color = TurninTheme.colorScheme.textNormal,
                     textAlign = TextAlign.Center,
@@ -83,7 +84,7 @@ fun EmptyGuidance(
             description?.let {
                 Text(
                     text = it,
-                    style = TurninTheme.typography.body3,
+                    style = TurninTheme.typography.body3.copy(lineHeight = 22.4.sp),
                     fontWeight = FontWeight.Normal,
                     color = TurninTheme.colorScheme.textAssist2,
                     textAlign = TextAlign.Center,

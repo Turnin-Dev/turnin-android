@@ -140,6 +140,34 @@
     <string name="keyword_detail_error_user_id_not_found">사용자를 찾지 못했습니다.</string>
     <!-- KeywordDetail Success -->
     <string name="keyword_detail_success_delete_keyword">키워드를 삭제했습니다.</string>
+    <!-- PingPong -->
+    <string name="ping_pong_already_answered">이미 답변한 질문이에요.</string>
+    <string name="ping_pong_answer_already_deleted">삭제되었거나 볼 수 없는 답변입니다.</string>
+    <string name="ping_pong_cannot_answer_blocked_questioner">답변할 수 없는 질문이에요.</string>
+    <string name="ping_pong_cannot_question_own_user_keyword">내 키워드에는 질문할 수 없어요.</string>
+    <string name="ping_pong_invalid_answer">답변 형식이 올바르지 않아요.</string>
+    <string name="ping_pong_invalid_question">질문 형식이 올바르지 않아요.</string>
+    <string name="ping_pong_no_permission_to_delete_answer">삭제할 수 없는 답변이에요.</string>
+    <string name="ping_pong_no_permission_to_delete_question">삭제할 수 없는 질문이에요.</string>
+    <string name="ping_pong_not_user_keyword_owner">작성자만 답변할 수 있어요.</string>
+    <string name="ping_pong_question_already_deleted">삭제되었거나 볼 수 없는 질문입니다.</string>
+    <string name="ping_pong_user_keyword_not_found">삭제되었거나 볼 수 없는 키워드입니다.</string>
+    <string name="ping_pong_question_not_found">삭제되었거나 볼 수 없는 질문입니다.</string>
+    <string name="ping_pong_too_many_questions">질문을 너무 자주 작성하고 있어요. 잠시 후 다시 시도해주세요.</string>
+    <string name="ping_pong_error_unexpected">핑퐁에 문제가 발생했습니다. 다시 시도해주세요.</string>
+    <!-- PingPong Input -->
+    <string name="ping_pong_input_placeholder_question">질문을 남겨보세요</string>
+    <string name="ping_pong_input_placeholder_answer">답변을 남겨주세요</string>
+    <string name="ping_pong_input_btn_send">보내기</string>
+    <string name="ping_pong_item_question_badge">Q</string>
+    <string name="ping_pong_item_avatar_content_desc">프로필 사진</string>
+    <string name="ping_pong_item_btn_more">더보기</string>
+    <string name="ping_pong_item_answer_badge">A</string>
+    <string name="ping_pong_item_answer_pending">답변 남기기</string>
+    <string name="ping_pong_item_answer_writing">답변 작성 중…</string>
+    <string name="ping_pong_item_answer_my_answer">내 답변</string>
+    <string name="ping_pong_item_answer_keyword_author">키워드 작성자</string>
+    <string name="ping_pong_item_answer_hidden">신고가 누적되었거나 숨김 처리된 답변입니다.</string>
 
     <!-- Report -->
     <string name="report_block_modal_report">신고</string>

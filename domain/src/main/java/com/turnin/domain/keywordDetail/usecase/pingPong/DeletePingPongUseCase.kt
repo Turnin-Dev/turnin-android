@@ -1,4 +1,4 @@
-package com.turnin.domain.pingPong.usecase
+package com.turnin.domain.keywordDetail.usecase.pingPong
 
 import com.turnin.core.domain.common.Result
 import com.turnin.core.domain.common.error.ContractErrorCode
@@ -6,7 +6,7 @@ import com.turnin.core.domain.common.error.catchUnexpected
 import com.turnin.core.domain.common.error.mapError
 import com.turnin.core.domain.model.PingPongId
 import com.turnin.core.domain.pingPong.repository.PingPongRepository
-import com.turnin.domain.pingPong.error.PingPongErrorType
+import com.turnin.domain.keywordDetail.error.PingPongErrorType
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 

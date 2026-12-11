@@ -1,4 +1,4 @@
-package com.turnin.domain.pingPong.usecase
+package com.turnin.domain.keywordDetail.usecase.pingPong
 
 import com.turnin.core.domain.common.Result
 import com.turnin.core.domain.common.error.CommonErrorType
@@ -10,7 +10,7 @@ import com.turnin.core.domain.model.UserKeywordId
 import com.turnin.core.domain.pingPong.model.PingPong
 import com.turnin.core.domain.pingPong.model.PingPongQuestionContent
 import com.turnin.core.domain.pingPong.repository.PingPongRepository
-import com.turnin.domain.pingPong.error.PingPongErrorType
+import com.turnin.domain.keywordDetail.error.PingPongErrorType
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll

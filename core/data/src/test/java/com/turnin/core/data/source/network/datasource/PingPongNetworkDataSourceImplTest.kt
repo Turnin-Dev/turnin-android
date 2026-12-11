@@ -346,6 +346,7 @@ class PingPongNetworkDataSourceImplTest {
                         profileImageUrl = null,
                     ),
                     answer = null,
+                    isAnswerHidden = false,
                 ),
             ),
             nextCursor = null,

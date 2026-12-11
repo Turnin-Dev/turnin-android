@@ -386,6 +386,7 @@ class PingPongRepositoryImplTest {
         private fun createDetailResponse(
             id: Long,
             answer: PingPongAnswerResponse? = createAnswerResponse(id),
+            isAnswerHidden: Boolean = false,
         ) = PingPongDetailResponse(
             pingPong = createPingPongResponse(id),
             questioner = PingPongQuestionerResponse(
@@ -394,6 +395,7 @@ class PingPongRepositoryImplTest {
                 profileImageUrl = null,
             ),
             answer = answer,
+            isAnswerHidden = isAnswerHidden,
         )
 
         private fun createCursorPageResponse(

@@ -1,4 +1,4 @@
-package com.turnin.domain.pingPong.error
+package com.turnin.domain.keywordDetail.error
 
 import com.turnin.core.domain.common.BaseError
 import com.turnin.core.domain.common.error.CommonErrorType

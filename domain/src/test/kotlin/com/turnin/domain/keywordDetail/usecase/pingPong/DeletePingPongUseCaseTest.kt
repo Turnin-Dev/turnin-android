@@ -1,11 +1,11 @@
-package com.turnin.domain.pingPong.usecase
+package com.turnin.domain.keywordDetail.usecase.pingPong
 
 import com.turnin.core.domain.common.Result
 import com.turnin.core.domain.common.error.CommonErrorType
 import com.turnin.core.domain.common.error.ContractErrorCode
 import com.turnin.core.domain.model.PingPongId
 import com.turnin.core.domain.pingPong.repository.PingPongRepository
-import com.turnin.domain.pingPong.error.PingPongErrorType
+import com.turnin.domain.keywordDetail.error.PingPongErrorType
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.flowOf
@@ -14,15 +14,15 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-class DeletePingPongAnswerUseCaseTest {
+class DeletePingPongUseCaseTest {
     private val pingPongRepository: PingPongRepository = mockk()
-    private val useCase = DeletePingPongAnswerUseCase(pingPongRepository)
+    private val useCase = DeletePingPongUseCase(pingPongRepository)
 
     @Test
-    fun `답변 삭제 - 성공 시 Success를 반환한다`() = runTest {
+    fun `질문 삭제 - 성공 시 Success를 반환한다`() = runTest {
         // given
         every {
-            pingPongRepository.deletePingPongAnswer(PingPongId(TEST_PING_PONG_ID))
+            pingPongRepository.deletePingPong(PingPongId(TEST_PING_PONG_ID))
         } returns flowOf(Result.Loading, Result.Success(Unit))
 
         // when
@@ -33,18 +33,17 @@ class DeletePingPongAnswerUseCaseTest {
     }
 
     @Test
-    fun `답변 삭제 - 서버 에러 코드를 상황별 에러로 변환한다`() = runTest {
+    fun `질문 삭제 - 서버 에러 코드를 상황별 에러로 변환한다`() = runTest {
         // given
         val expected = mapOf(
             ContractErrorCode.PingPong.PP003 to PingPongErrorType.QuestionAlreadyDeleted,
-            ContractErrorCode.PingPong.PP007 to PingPongErrorType.NoPermissionToDeleteAnswer,
-            ContractErrorCode.PingPong.PP008 to PingPongErrorType.AnswerAlreadyDeleted,
+            ContractErrorCode.PingPong.PP007 to PingPongErrorType.NoPermissionToDeleteQuestion,
         )
 
         // when
         val actual = expected.keys.associateWith { code ->
             every {
-                pingPongRepository.deletePingPongAnswer(any())
+                pingPongRepository.deletePingPong(any())
             } returns flowOf(Result.Error(error = CommonErrorType.Network.NotFound, code = code))
             (useCase(TEST_PING_PONG_ID).last() as Result.Error).error
         }
@@ -54,10 +53,10 @@ class DeletePingPongAnswerUseCaseTest {
     }
 
     @Test
-    fun `답변 삭제 - 구분되지 않는 에러는 CommonError로 감싸 반환한다`() = runTest {
+    fun `질문 삭제 - 구분되지 않는 에러는 CommonError로 감싸 반환한다`() = runTest {
         // given
         every {
-            pingPongRepository.deletePingPongAnswer(any())
+            pingPongRepository.deletePingPong(any())
         } returns flowOf(Result.Error(error = CommonErrorType.Network.InternalServerError))
 
         // when

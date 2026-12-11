@@ -205,10 +205,7 @@ fun HomeScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(TurninTheme.colorScheme.backgroundNormal)
-                    .padding(
-                        start = ScreenTokens.HorizontalPadding,
-                        end = ScreenTokens.HorizontalPaddingWithTouchTarget,
-                    ),
+                    .padding(horizontal = ScreenTokens.HorizontalPadding),
                 leftSlot = {
                     TurninDropDownMenus(dropDownMenuState = dropDownMenuState)
                 },
@@ -216,6 +213,7 @@ fun HomeScreen(
                     TurninIconButton(
                         icon = TurninIcons.Outlined.Normal.Bell,
                         iconSize = TurninIconSize.Normal,
+                        expandedTouchTarget = false,
                         contentDescription = stringResource(R.string.home_screen_notification),
                         onClick = onNotificationClick,
                         tint = TurninTheme.colorScheme.textNormal,
