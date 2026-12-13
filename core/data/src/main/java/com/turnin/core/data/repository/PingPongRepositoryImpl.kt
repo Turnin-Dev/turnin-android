@@ -2,12 +2,12 @@ package com.turnin.core.data.repository
 
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
+import androidx.paging.PagingData
 import androidx.paging.map
 import com.turnin.core.common.coroutine.IO
 import com.turnin.core.data.paging.TurninCursorPagingSource
 import com.turnin.core.data.source.network.datasource.PingPongNetworkDataSource
 import com.turnin.core.data.source.network.dto.pingPong.response.PingPongDetailResponse
-import com.turnin.core.data.source.network.dto.pingPong.response.toCountsOrNull
 import com.turnin.core.data.source.network.dto.pingPong.response.toDomainModel
 import com.turnin.core.data.source.network.error.toCommonErrorType
 import com.turnin.core.data.source.network.util.NetworkResult
@@ -21,28 +21,24 @@ import com.turnin.core.domain.model.UserKeywordId
 import com.turnin.core.domain.pingPong.model.PingPong
 import com.turnin.core.domain.pingPong.model.PingPongAnswer
 import com.turnin.core.domain.pingPong.model.PingPongAnswerContent
-import com.turnin.core.domain.pingPong.model.PingPongCounts
+import com.turnin.core.domain.pingPong.model.PingPongDetail
 import com.turnin.core.domain.pingPong.model.PingPongPagingTokens
 import com.turnin.core.domain.pingPong.model.PingPongQuestionContent
-import com.turnin.core.domain.pingPong.model.PingPongStreams
 import com.turnin.core.domain.pingPong.repository.PingPongRepository
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 
 class PingPongRepositoryImpl @Inject constructor(
     private val pingPongNetworkDataSource: PingPongNetworkDataSource,
     @param:IO private val ioDispatcher: CoroutineDispatcher,
 ) : PingPongRepository {
-    override fun getPingPongs(userKeywordId: UserKeywordId): PingPongStreams {
+    override fun getPingPongs(userKeywordId: UserKeywordId): Flow<PagingData<PingPongDetail>> {
         val pageSize = PingPongPagingTokens.PAGE_SIZE
         val prefetchDistance = PingPongPagingTokens.PREFETCH_DISTANCE
-        val counts = MutableStateFlow<PingPongCounts?>(null)
 
-        val pingPongs = Pager(
+        return Pager(
             config = PagingConfig(
                 pageSize = pageSize,
                 prefetchDistance = prefetchDistance,
@@ -51,16 +47,11 @@ class PingPongRepositoryImpl @Inject constructor(
             pagingSourceFactory = {
                 TurninCursorPagingSource<Long, PingPongDetailResponse>(
                     apiCall = { nextCursor ->
-                        val result = pingPongNetworkDataSource.getPingPongs(
+                        pingPongNetworkDataSource.getPingPongs(
                             userKeywordId = userKeywordId.value,
                             cursor = nextCursor,
                             size = pageSize,
                         )
-                        if (result is NetworkResult.Success) {
-                            // 개수는 첫 페이지에만 오므로, 이후 페이지에서는 기존 값을 유지한다.
-                            result.data.toCountsOrNull()?.let { counts.value = it }
-                        }
-                        result
                     },
                 )
             },
@@ -69,11 +60,6 @@ class PingPongRepositoryImpl @Inject constructor(
             .map { pagingData ->
                 pagingData.map(PingPongDetailResponse::toDomainModel)
             }
-
-        return PingPongStreams(
-            pingPongs = pingPongs,
-            counts = counts.filterNotNull(),
-        )
     }
 
     override fun createPingPong(

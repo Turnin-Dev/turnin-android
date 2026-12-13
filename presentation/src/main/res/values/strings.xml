@@ -157,9 +157,6 @@
     <string name="ping_pong_error_unexpected">핑퐁에 문제가 발생했습니다. 다시 시도해주세요.</string>
     <!-- PingPong Title -->
     <string name="ping_pong_title">핑퐁</string>
-    <string name="ping_pong_title_question_count">질문 %1$d</string>
-    <string name="ping_pong_title_count_separator">·</string>
-    <string name="ping_pong_title_answer_count">답변 %1$d</string>
     <string name="ping_pong_title_description_viewer">키워드에 대해 궁금한 점을 물어보세요</string>
     <string name="ping_pong_title_description_owner">질문에 답하며 나에게 더 집중해 보세요</string>
     <!-- PingPong List -->

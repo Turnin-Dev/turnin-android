@@ -18,18 +18,15 @@ import com.turnin.core.domain.common.error.ContractErrorCode
 import com.turnin.core.domain.model.PingPongId
 import com.turnin.core.domain.model.UserKeywordId
 import com.turnin.core.domain.pingPong.model.PingPongAnswerContent
-import com.turnin.core.domain.pingPong.model.PingPongCounts
 import com.turnin.core.domain.pingPong.model.PingPongQuestionContent
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -69,12 +66,12 @@ class PingPongRepositoryImplTest {
             when (secondArg<Long?>()) {
                 null -> NetworkResult.Success(page1)
                 TEST_NEXT_CURSOR -> NetworkResult.Success(page2)
-                else -> NetworkResult.Success(createCursorPageResponse(startId = 1_000L, nextCursor = null))
+                else -> NetworkResult.Success(PingPongCursorPageResponse(emptyList(), null))
             }
         }
 
         // when
-        val pingPongs = repository.getPingPongs(TEST_USER_KEYWORD_ID).pingPongs.asSnapshot()
+        val pingPongs = repository.getPingPongs(TEST_USER_KEYWORD_ID).asSnapshot()
 
         // then
         assertEquals(page1.items.size + page2.items.size, pingPongs.size)
@@ -88,72 +85,14 @@ class PingPongRepositoryImplTest {
         val page = PingPongCursorPageResponse(
             items = listOf(createDetailResponse(id = 1L, answer = null)),
             nextCursor = null,
-            totalQuestionCount = 1L,
-            totalAnswerCount = 0L,
         )
         coEvery { dataSource.getPingPongs(any(), any(), any()) } returns NetworkResult.Success(page)
 
         // when
-        val pingPongs = repository.getPingPongs(TEST_USER_KEYWORD_ID).pingPongs.asSnapshot()
+        val pingPongs = repository.getPingPongs(TEST_USER_KEYWORD_ID).asSnapshot()
 
         // then
         assertNull(pingPongs.single().answer)
-    }
-
-    @Test
-    fun `핑퐁 개수 조회 - 다음 페이지의 개수가 null이어도 첫 페이지의 개수를 유지한다`() = runTest {
-        // given
-        val page1 = createCursorPageResponse(
-            startId = 1L,
-            nextCursor = TEST_NEXT_CURSOR,
-            totalQuestionCount = 10L,
-            totalAnswerCount = 7L,
-        )
-        val page2 = createCursorPageResponse(startId = 100L, nextCursor = null)
-        coEvery { dataSource.getPingPongs(any(), null, any()) } returns NetworkResult.Success(page1)
-        coEvery { dataSource.getPingPongs(any(), TEST_NEXT_CURSOR, any()) } returns NetworkResult.Success(page2)
-        val streams = repository.getPingPongs(TEST_USER_KEYWORD_ID)
-
-        // when
-        streams.pingPongs.asSnapshot()
-
-        // then
-        coVerify(exactly = 1) { dataSource.getPingPongs(any(), TEST_NEXT_CURSOR, any()) }
-        assertEquals(PingPongCounts(questionCount = 10L, answerCount = 7L), streams.counts.first())
-    }
-
-    @Test
-    fun `핑퐁 개수 조회 - 새로고침하면 새로 받은 개수로 갱신한다`() = runTest {
-        // given
-        val initialPage = createCursorPageResponse(
-            startId = 1L,
-            nextCursor = null,
-            totalQuestionCount = 5L,
-            totalAnswerCount = 5L,
-        )
-        val refreshedPage = initialPage.copy(totalQuestionCount = 6L)
-        coEvery {
-            dataSource.getPingPongs(any(), null, any())
-        } returnsMany listOf(NetworkResult.Success(initialPage), NetworkResult.Success(refreshedPage))
-        val streams = repository.getPingPongs(TEST_USER_KEYWORD_ID)
-
-        // when
-        streams.pingPongs.asSnapshot { refresh() }
-
-        // then
-        assertEquals(PingPongCounts(questionCount = 6L, answerCount = 5L), streams.counts.first())
-    }
-
-    @Test
-    fun `핑퐁 개수 조회 - 목록을 수집하기 전에는 개수를 방출하지 않는다`() = runTest {
-        // given
-        val streams = repository.getPingPongs(TEST_USER_KEYWORD_ID)
-
-        // when
-        val counts = withTimeoutOrNull(TEST_TIMEOUT_MILLIS) { streams.counts.firstOrNull() }
-
-        // then
-        assertNull(counts)
     }
 
     // ------------------------------ 질문 작성 ------------------------------
@@ -420,7 +359,6 @@ class PingPongRepositoryImplTest {
         private val TEST_PING_PONG_ID = PingPongId(1L)
         private const val TEST_NEXT_CURSOR = 50L
         private const val TEST_ITEMS_PER_PAGE = 5
-        private const val TEST_TIMEOUT_MILLIS = 1_000L
 
         private val TestQuestion = PingPongQuestionContent.create("질문")
         private val TestAnswer = PingPongAnswerContent("답변")
@@ -463,13 +401,9 @@ class PingPongRepositoryImplTest {
         private fun createCursorPageResponse(
             startId: Long,
             nextCursor: Long?,
-            totalQuestionCount: Long? = null,
-            totalAnswerCount: Long? = null,
         ) = PingPongCursorPageResponse(
             items = (startId until startId + TEST_ITEMS_PER_PAGE).map { createDetailResponse(it) },
             nextCursor = nextCursor,
-            totalQuestionCount = totalQuestionCount,
-            totalAnswerCount = totalAnswerCount,
         )
     }
 }

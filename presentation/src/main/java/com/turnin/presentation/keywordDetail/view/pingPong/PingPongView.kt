@@ -3,7 +3,6 @@ package com.turnin.presentation.keywordDetail.view.pingPong
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -25,7 +24,6 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import com.turnin.core.designsystem.theme.TurninAppTheme
 import com.turnin.core.designsystem.theme.TurninTheme
-import com.turnin.core.domain.pingPong.model.PingPongCounts
 import com.turnin.core.presentation.ui.component.error.FooterError
 import com.turnin.core.presentation.ui.component.lazycolumn.pagingItem
 import com.turnin.presentation.R
@@ -41,7 +39,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
  * 키워드 내용과 함께 스크롤되도록 화면의 `LazyColumn` 안에 이어 붙여 사용한다. 좌우 여백은 `LazyColumn`에서 지정한다.
  *
  * @param pingPongItems 핑퐁 페이징 목록
- * @param counts 핑퐁 전체 개수, 아직 조회되지 않았으면 `null`
  * @param isKeywordOwner 현재 사용자가 키워드 작성자인지 여부
  * @param answeringPingPongId 답변을 작성 중인 핑퐁 ID, 없으면 `null`
  * @param onAnswerClick 답변 남기기 클릭 시 콜백
@@ -50,7 +47,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
  */
 internal fun LazyListScope.pingPongView(
     pingPongItems: LazyPagingItems<UiPingPongDetail>,
-    counts: PingPongCounts?,
     isKeywordOwner: Boolean,
     answeringPingPongId: Long?,
     onAnswerClick: (UiPingPongDetail) -> Unit,
@@ -61,7 +57,6 @@ internal fun LazyListScope.pingPongView(
         PingPongTitle(
             modifier = Modifier.fillMaxWidth(),
             isKeywordOwner = isKeywordOwner,
-            counts = counts,
         )
     }
 
@@ -106,16 +101,14 @@ internal fun LazyListScope.pingPongView(
 }
 
 /**
- * 핑퐁 뷰 상단에 표시할 타이틀 (질문/답변 개수, 핑퐁 설명)
+ * 핑퐁 뷰 상단에 표시할 타이틀 (제목, 핑퐁 설명)
  *
  * @param isKeywordOwner 현재 사용자가 키워드 작성자인지 여부 (설명 문구가 달라진다.)
- * @param counts 핑퐁 전체 개수, `null`이거나 질문이 없으면 표시하지 않는다.
  * @param modifier [Modifier]
  */
 @Composable
 private fun PingPongTitle(
     isKeywordOwner: Boolean,
-    counts: PingPongCounts?,
     modifier: Modifier = Modifier,
 ) {
     val description = if (isKeywordOwner) {
@@ -128,59 +121,19 @@ private fun PingPongTitle(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(TitleDescriptionGap),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(TitleCountsGap)) {
-            Text(
-                modifier = Modifier.alignByBaseline(),
-                text = stringResource(R.string.ping_pong_title),
-                style = TurninTheme.typography.headline3,
-                fontWeight = FontWeight.SemiBold,
-                color = TurninTheme.colorScheme.textNormal,
-            )
-            if (counts != null && counts.questionCount > 0) {
-                Counts(
-                    modifier = Modifier.alignByBaseline(),
-                    counts = counts,
-                )
-            }
-        }
-        SubText(text = description)
+        Text(
+            text = stringResource(R.string.ping_pong_title),
+            style = TurninTheme.typography.headline3,
+            fontWeight = FontWeight.SemiBold,
+            color = TurninTheme.colorScheme.textNormal,
+        )
+        Text(
+            text = description,
+            style = TurninTheme.typography.caption1,
+            fontWeight = FontWeight.Medium,
+            color = TurninTheme.colorScheme.textAssist,
+        )
     }
-}
-
-/**
- * 질문/답변 개수 (예: 질문 3 · 답변 2)
- *
- * @param counts 핑퐁 전체 개수
- * @param modifier [Modifier]
- */
-@Composable
-private fun Counts(
-    counts: PingPongCounts,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(CountsGap),
-    ) {
-        SubText(text = stringResource(R.string.ping_pong_title_question_count, counts.questionCount))
-        SubText(text = stringResource(R.string.ping_pong_title_count_separator))
-        SubText(text = stringResource(R.string.ping_pong_title_answer_count, counts.answerCount))
-    }
-}
-
-/**
- * 타이틀의 보조 글자 (개수, 설명 공통)
- *
- * @param text 표시할 글자
- */
-@Composable
-private fun SubText(text: String) {
-    Text(
-        text = text,
-        style = TurninTheme.typography.caption1,
-        fontWeight = FontWeight.Medium,
-        color = TurninTheme.colorScheme.textAssist,
-    )
 }
 
 // 타이틀과 목록 사이, 아이템과 아이템 사이 간격
@@ -190,10 +143,8 @@ private val PingPongItemModifier = Modifier
     .padding(top = ItemTopGap)
 private const val SKELETON_COUNT = 3
 
-// 타이틀 줄과 설명 사이 간격
+// 제목과 설명 사이 간격
 private val TitleDescriptionGap = 4.dp
-private val TitleCountsGap = 8.dp
-private val CountsGap = 6.dp
 
 // ------------------------------ Preview ------------------------------
 
@@ -217,28 +168,22 @@ private fun PingPongTitleComparePreview() {
         PingPongTitle(
             modifier = Modifier.width(320.dp),
             isKeywordOwner = false,
-            counts = PingPongCounts(questionCount = 3, answerCount = 2),
         )
     }
 }
 
 @Composable
 private fun PingPongTitlePreviewContent(isDarkTheme: Boolean) {
-    val previewCounts = PingPongCounts(questionCount = 3, answerCount = 2)
-
     TurninAppTheme(darkTheme = isDarkTheme) {
         Column(
             modifier = Modifier.padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            listOf(previewCounts, null).forEach { counts ->
-                listOf(false, true).forEach { isKeywordOwner ->
-                    PingPongTitle(
-                        modifier = Modifier.fillMaxWidth(),
-                        isKeywordOwner = isKeywordOwner,
-                        counts = counts,
-                    )
-                }
+            listOf(false, true).forEach { isKeywordOwner ->
+                PingPongTitle(
+                    modifier = Modifier.fillMaxWidth(),
+                    isKeywordOwner = isKeywordOwner,
+                )
             }
         }
     }
@@ -249,7 +194,6 @@ private fun PingPongTitlePreviewContent(isDarkTheme: Boolean) {
 private fun PingPongViewPreview() {
     PingPongViewPreviewContent(
         pagingData = PagingData.from(previewPingPongDetails),
-        counts = PingPongCounts(questionCount = 3, answerCount = 1),
     )
 }
 
@@ -258,7 +202,6 @@ private fun PingPongViewPreview() {
 private fun PingPongViewEmptyPreview() {
     PingPongViewPreviewContent(
         pagingData = PagingData.from(emptyList()),
-        counts = PingPongCounts(questionCount = 0, answerCount = 0),
     )
 }
 
@@ -267,7 +210,6 @@ private fun PingPongViewEmptyPreview() {
 private fun PingPongViewLoadingPreview() {
     PingPongViewPreviewContent(
         pagingData = previewPagingData(refresh = LoadState.Loading),
-        counts = null,
     )
 }
 
@@ -276,14 +218,12 @@ private fun PingPongViewLoadingPreview() {
 private fun PingPongViewErrorPreview() {
     PingPongViewPreviewContent(
         pagingData = previewPagingData(refresh = LoadState.Error(IllegalStateException())),
-        counts = null,
     )
 }
 
 @Composable
 private fun PingPongViewPreviewContent(
     pagingData: PagingData<UiPingPongDetail>,
-    counts: PingPongCounts?,
 ) {
     val pingPongItems = remember { MutableStateFlow(pagingData) }.collectAsLazyPagingItems()
 
@@ -294,7 +234,6 @@ private fun PingPongViewPreviewContent(
         ) {
             pingPongView(
                 pingPongItems = pingPongItems,
-                counts = counts,
                 isKeywordOwner = true,
                 answeringPingPongId = 2L,
                 onAnswerClick = {},

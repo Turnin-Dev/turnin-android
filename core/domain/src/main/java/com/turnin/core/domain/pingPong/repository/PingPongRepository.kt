@@ -1,5 +1,6 @@
 package com.turnin.core.domain.pingPong.repository
 
+import androidx.paging.PagingData
 import com.turnin.core.domain.common.Result
 import com.turnin.core.domain.common.error.CommonErrorType
 import com.turnin.core.domain.model.PingPongId
@@ -7,20 +8,18 @@ import com.turnin.core.domain.model.UserKeywordId
 import com.turnin.core.domain.pingPong.model.PingPong
 import com.turnin.core.domain.pingPong.model.PingPongAnswer
 import com.turnin.core.domain.pingPong.model.PingPongAnswerContent
+import com.turnin.core.domain.pingPong.model.PingPongDetail
 import com.turnin.core.domain.pingPong.model.PingPongQuestionContent
-import com.turnin.core.domain.pingPong.model.PingPongStreams
 import kotlinx.coroutines.flow.Flow
 
 /** 핑퐁 리포지토리 */
 interface PingPongRepository {
     /**
-     * 게시물에 달린 핑퐁(질문 + 답변) 목록과 전체 개수 조회 (최신순, 커서 기반 페이지네이션)
-     *
-     * 호출마다 새 스트림을 생성하므로, 한 번 호출해 받은 [PingPongStreams]의 두 Flow를 함께 사용해야 한다.
+     * 게시물에 달린 핑퐁(질문 + 답변) 목록 조회 (최신순, 커서 기반 페이지네이션)
      *
      * @param userKeywordId 조회할 사용자 키워드(게시물) ID
      */
-    fun getPingPongs(userKeywordId: UserKeywordId): PingPongStreams
+    fun getPingPongs(userKeywordId: UserKeywordId): Flow<PagingData<PingPongDetail>>
 
     /**
      * 질문 작성

@@ -350,8 +350,6 @@ class PingPongNetworkDataSourceImplTest {
                 ),
             ),
             nextCursor = null,
-            totalQuestionCount = 1L,
-            totalAnswerCount = 0L,
         )
         private val TestInvalidResponse =
             """
