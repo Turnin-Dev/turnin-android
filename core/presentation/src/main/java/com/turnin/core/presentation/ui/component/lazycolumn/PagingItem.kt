@@ -1,6 +1,7 @@
 package com.turnin.core.presentation.ui.component.lazycolumn
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
@@ -28,6 +29,8 @@ import com.turnin.core.presentation.common.util.rememberPagingMediatorRefreshing
  * @param footerError Footer 에러 뷰
  * @param refreshError Refresh 에러 뷰
  * @param emptyGuidance 빈 리스트인 경우 표시할 뷰
+ * @param isEmptyGuidanceFullScreen [emptyGuidance]를 목록 전체 크기로 표시할지 여부.
+ *   다른 컨텐츠 아래에 이어 붙이는 목록이라면 `false`로 두어 내용 높이만큼만 차지하게 한다.
  * @param lastContent 더 이상 표시할 데이터가 없는 경우에 표시할 뷰
  * @param pagingContent 페이징 컨텐츠
  */
@@ -42,6 +45,7 @@ fun <T : Any> LazyListScope.pagingItem(
     footerError: @Composable (LazyItemScope.(Throwable) -> Unit),
     refreshError: @Composable (LazyItemScope.(Throwable) -> Unit)? = null,
     emptyGuidance: (@Composable (LazyItemScope.() -> Unit))? = null,
+    isEmptyGuidanceFullScreen: Boolean = true,
     lastContent: (@Composable (LazyItemScope.() -> Unit))? = null,
     pagingContent: @Composable (LazyItemScope.(Int) -> Unit),
 ) {
@@ -128,7 +132,11 @@ fun <T : Any> LazyListScope.pagingItem(
             emptyGuidance?.let {
                 item {
                     Box(
-                        modifier = Modifier.fillParentMaxSize(),
+                        modifier = if (isEmptyGuidanceFullScreen) {
+                            Modifier.fillParentMaxSize()
+                        } else {
+                            Modifier.fillMaxWidth()
+                        },
                         contentAlignment = Alignment.Center,
                     ) {
                         it()
