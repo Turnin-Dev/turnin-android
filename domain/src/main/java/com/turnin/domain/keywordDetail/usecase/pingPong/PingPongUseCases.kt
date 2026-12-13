@@ -4,7 +4,7 @@ import javax.inject.Inject
 
 class PingPongUseCases @Inject constructor(
     /**
-     * 핑퐁 질문/답변 목록 조회
+     * 핑퐁 질문/답변 목록 및 전체 개수 조회
      * @see GetPingPongsUseCase
      */
     val getPingPongs: GetPingPongsUseCase,
