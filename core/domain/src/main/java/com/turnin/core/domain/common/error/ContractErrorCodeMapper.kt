@@ -8,8 +8,7 @@ package com.turnin.core.domain.common.error
  * 누락 항목에 대해서는 테스트 코드로 확인한다. `ContractErrorCodeMapperTest.kt`
  */
 private val errorCodesByName: Map<String, ContractErrorCode> =
-    ContractErrorCode.Auth.entries.associateBy { it.name } +
-        ContractErrorCode.PingPong.entries.associateBy { it.name }
+    ContractErrorCode.Auth.entries.associateBy { it.name }
 
 /** 문자열 타입의 에러코드를 [ContractErrorCode]로 변환한다. */
 fun String.toServerErrorCode(): ContractErrorCode =

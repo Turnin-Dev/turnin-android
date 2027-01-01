@@ -30,18 +30,15 @@ fun ContentReport.toDataModel(): ContentReportRequest =
 
 /** 서버에 전달하는 콘텐츠 유형 값 */
 internal object ContentReportContentType {
-    const val PING_PONG_QUESTION = "PING_PONG_QUESTION"
-    const val PING_PONG_ANSWER = "PING_PONG_ANSWER"
+    const val THOUGHT = "THOUGHT"
 }
 
 private fun ContentReportType.toContentType(): String =
     when (this) {
-        is ContentReportType.PingPongQuestion -> ContentReportContentType.PING_PONG_QUESTION
-        is ContentReportType.PingPongAnswer -> ContentReportContentType.PING_PONG_ANSWER
+        is ContentReportType.Thought -> ContentReportContentType.THOUGHT
     }
 
 private fun ContentReportType.toContentId(): Long =
     when (this) {
-        is ContentReportType.PingPongQuestion -> pingPongId.value
-        is ContentReportType.PingPongAnswer -> pingPongAnswerId.value
+        is ContentReportType.Thought -> thoughtId.value
     }
