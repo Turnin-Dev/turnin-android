@@ -1,7 +1,6 @@
 package com.turnin.core.domain.contentReport.model
 
-import com.turnin.core.domain.model.PingPongAnswerId
-import com.turnin.core.domain.model.PingPongId
+import com.turnin.core.domain.model.ThoughtId
 
 /**
  * 콘텐츠 신고 대상
@@ -10,20 +9,11 @@ import com.turnin.core.domain.model.PingPongId
  */
 sealed interface ContentReportType {
     /**
-     * 핑퐁 질문
+     * 생각
      *
-     * @property pingPongId 신고 대상 핑퐁 ID
+     * @property thoughtId 신고 대상 생각 ID
      */
-    data class PingPongQuestion(
-        val pingPongId: PingPongId,
-    ) : ContentReportType
-
-    /**
-     * 핑퐁 답변
-     *
-     * @property pingPongAnswerId 신고 대상 핑퐁 답변 ID
-     */
-    data class PingPongAnswer(
-        val pingPongAnswerId: PingPongAnswerId,
+    data class Thought(
+        val thoughtId: ThoughtId,
     ) : ContentReportType
 }

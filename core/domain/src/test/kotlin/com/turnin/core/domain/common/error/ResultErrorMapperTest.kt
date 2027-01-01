@@ -70,6 +70,6 @@ class ResultErrorMapperTest {
          * [ContractErrorCode]는 sealed라 테스트 모듈에서 하위 타입을 만들 수 없으므로 실제 코드를 사용한다.
          * 기본값([ContractErrorCode.Unexpected])이면 "유지"와 "기본값으로 초기화"를 구분할 수 없으므로 다른 코드를 사용한다.
          */
-        private val TestCode: ContractErrorCode = ContractErrorCode.PingPong.PP003
+        private val TestCode: ContractErrorCode = ContractErrorCode.Auth.A002
     }
 }

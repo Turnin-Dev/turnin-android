@@ -9,9 +9,8 @@ import com.turnin.core.domain.common.Result
 import com.turnin.core.domain.common.error.CommonErrorType
 import com.turnin.core.domain.contentReport.model.ContentReport
 import com.turnin.core.domain.contentReport.model.ContentReportType
-import com.turnin.core.domain.model.PingPongAnswerId
-import com.turnin.core.domain.model.PingPongId
 import com.turnin.core.domain.model.ReportReasonId
+import com.turnin.core.domain.model.ThoughtId
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -37,7 +36,7 @@ class ContentReportRepositoryImplTest {
         coEvery { dataSource.createContentReport(any()) } returns NetworkResult.Success(Unit)
 
         // when
-        val result = repository.createContentReport(TestPingPongQuestionReport).first()
+        val result = repository.createContentReport(TestThoughtReport).first()
 
         // then
         assertTrue(result is Result.Loading)
@@ -49,49 +48,28 @@ class ContentReportRepositoryImplTest {
         coEvery { dataSource.createContentReport(any()) } returns NetworkResult.Success(Unit)
 
         // when
-        val result = repository.createContentReport(TestPingPongQuestionReport).last()
+        val result = repository.createContentReport(TestThoughtReport).last()
 
         // then
         assertTrue(result is Result.Success)
     }
 
     @Test
-    fun `콘텐츠 신고 생성 - 핑퐁 질문 신고는 PING_PONG_QUESTION 유형과 핑퐁 ID로 요청한다`() = runTest {
+    fun `콘텐츠 신고 생성 - 생각 신고는 THOUGHT 유형과 생각 ID로 요청한다`() = runTest {
         // given
         coEvery { dataSource.createContentReport(any()) } returns NetworkResult.Success(Unit)
 
         // when
-        repository.createContentReport(TestPingPongQuestionReport).last()
+        repository.createContentReport(TestThoughtReport).last()
 
         // then
         coVerify(exactly = 1) {
             dataSource.createContentReport(
                 ContentReportRequest(
-                    contentType = "PING_PONG_QUESTION",
-                    contentId = TEST_PING_PONG_ID,
+                    contentType = "THOUGHT",
+                    contentId = TEST_THOUGHT_ID,
                     reasonId = TEST_REASON_ID,
                     customReason = TEST_CUSTOM_REASON,
-                ),
-            )
-        }
-    }
-
-    @Test
-    fun `콘텐츠 신고 생성 - 핑퐁 답변 신고는 PING_PONG_ANSWER 유형과 답변 ID로 요청한다`() = runTest {
-        // given
-        coEvery { dataSource.createContentReport(any()) } returns NetworkResult.Success(Unit)
-
-        // when
-        repository.createContentReport(TestPingPongAnswerReport).last()
-
-        // then
-        coVerify(exactly = 1) {
-            dataSource.createContentReport(
-                ContentReportRequest(
-                    contentType = "PING_PONG_ANSWER",
-                    contentId = TEST_PING_PONG_ANSWER_ID,
-                    reasonId = TEST_REASON_ID,
-                    customReason = null,
                 ),
             )
         }
@@ -104,7 +82,7 @@ class ContentReportRepositoryImplTest {
         coEvery { dataSource.createContentReport(any()) } returns NetworkResult.Error(networkError)
 
         // when
-        val result = repository.createContentReport(TestPingPongQuestionReport).last()
+        val result = repository.createContentReport(TestThoughtReport).last()
 
         // then
         val error = result as Result.Error
@@ -118,7 +96,7 @@ class ContentReportRepositoryImplTest {
         coEvery { dataSource.createContentReport(any()) } throws exception
 
         // when
-        val result = repository.createContentReport(TestPingPongQuestionReport).last()
+        val result = repository.createContentReport(TestThoughtReport).last()
 
         // then
         val error = (result as Result.Error).error as CommonErrorType.Unexpected
@@ -126,20 +104,14 @@ class ContentReportRepositoryImplTest {
     }
 
     companion object {
-        private const val TEST_PING_PONG_ID = 1L
-        private const val TEST_PING_PONG_ANSWER_ID = 2L
-        private const val TEST_REASON_ID = 3L
+        private const val TEST_THOUGHT_ID = 1L
+        private const val TEST_REASON_ID = 2L
         private const val TEST_CUSTOM_REASON = "reason"
 
-        private val TestPingPongQuestionReport = ContentReport(
-            type = ContentReportType.PingPongQuestion(PingPongId(TEST_PING_PONG_ID)),
+        private val TestThoughtReport = ContentReport(
+            type = ContentReportType.Thought(ThoughtId(TEST_THOUGHT_ID)),
             reasonId = ReportReasonId(TEST_REASON_ID),
             customReason = TEST_CUSTOM_REASON,
-        )
-        private val TestPingPongAnswerReport = ContentReport(
-            type = ContentReportType.PingPongAnswer(PingPongAnswerId(TEST_PING_PONG_ANSWER_ID)),
-            reasonId = ReportReasonId(TEST_REASON_ID),
-            customReason = null,
         )
     }
 }

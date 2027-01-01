@@ -25,15 +25,15 @@ class ContractErrorCodeMapperTest {
     }
 
     @Test
-    fun `핑퐁 에러 코드 - 앞뒤 공백과 대소문자를 무시하고 변환한다`() {
+    fun `인증 에러 코드 - 앞뒤 공백과 대소문자를 무시하고 변환한다`() {
         // given
-        val rawCode = " pp005 "
+        val rawCode = " a002 "
 
         // when
         val actual = rawCode.toServerErrorCode()
 
         // then
-        assertEquals(ContractErrorCode.PingPong.PP005, actual)
+        assertEquals(ContractErrorCode.Auth.A002, actual)
     }
 
     @Test
@@ -51,7 +51,7 @@ class ContractErrorCodeMapperTest {
     @Test
     fun `알 수 없는 코드 - Unexpected로 변환한다`() {
         // given
-        val rawCode = "PP999"
+        val rawCode = "A999"
 
         // when
         val actual = rawCode.toServerErrorCode()
