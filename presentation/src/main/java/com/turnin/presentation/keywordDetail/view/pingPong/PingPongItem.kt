@@ -24,10 +24,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import com.turnin.core.designsystem.component.avatar.TurninAvatar
 import com.turnin.core.designsystem.component.button.TurninIconButton
 import com.turnin.core.designsystem.component.icon.TurninIconSize
+import com.turnin.core.designsystem.component.skeleton.SkeletonBox
 import com.turnin.core.designsystem.theme.TurninAppTheme
 import com.turnin.core.designsystem.theme.TurninTheme
 import com.turnin.core.designsystem.util.click.clickableSingle
@@ -426,6 +428,40 @@ private fun MoreButton(
     )
 }
 
+// ------------------------------ Skeleton ------------------------------
+
+/**
+ * 핑퐁 아이템 스켈레톤
+ *
+ * @param modifier [Modifier]
+ */
+@Composable
+internal fun PingPongItemSkeleton(
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(QuestionAvatarGap),
+    ) {
+        SkeletonBox(
+            modifier = Modifier.size(QuestionAvatarSize),
+            shape = CircleShape,
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(SkeletonLineGap)) {
+            SkeletonLineSizes.forEach { lineSize ->
+                SkeletonBox(modifier = Modifier.size(lineSize))
+            }
+        }
+    }
+}
+
+private val SkeletonLineGap = 10.dp
+private val SkeletonLineSizes = listOf(
+    DpSize(width = 123.dp, height = 19.dp),
+    DpSize(width = 137.dp, height = 19.dp),
+    DpSize(width = 160.dp, height = 19.dp),
+)
+
 private val QuestionAvatarSize = 32.dp
 private val QuestionAvatarGap = 10.dp
 
@@ -538,6 +574,14 @@ private fun previewPingPongDetail(answerState: AnswerState?) = UiPingPongDetail(
     ),
     answerState = answerState,
 )
+
+@Preview(showBackground = true)
+@Composable
+private fun PingPongItemSkeletonPreview() {
+    TurninAppTheme {
+        PingPongItemSkeleton(modifier = Modifier.width(292.5.dp))
+    }
+}
 
 @Preview(showBackground = true)
 @Composable
