@@ -90,7 +90,6 @@ graph TB
 | `iosApp`                              | 공유 모듈을 사용하는 iOS 앱                             |
 
 Android 네이티브 구조를 유지하면서, iOS와 함께 쓰는 기능만 하나씩 `:shared`로 옮깁니다.
-자세한 내용은 [KMP 마이그레이션 전략](docs/spec/kmp-migration-strategy-v2.md)을 참고하세요.
 
 ## Build & Test
 
@@ -134,6 +133,3 @@ Android 네이티브 구조를 유지하면서, iOS와 함께 쓰는 기능만 �
 |---------------------------------------------------------|----------------------|
 | [CONTRIBUTING.md](CONTRIBUTING.md)                      | 개발 환경, 빌드/테스트, 작업 규칙 |
 | [ERROR_STRATEGY.md](ERROR_STRATEGY.md)                  | 에러 처리 전략             |
-| [KMP 마이그레이션 전략](docs/spec/kmp-migration-strategy-v2.md) | 공유 모듈 구조와 기능 이동 절차   |
-| [docs/decisions](docs/decisions)                        | 의사 결정 기록             |
-| [docs/notes](docs/notes)                                | 기술 노트                |

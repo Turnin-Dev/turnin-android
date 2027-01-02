@@ -63,4 +63,3 @@ PR 전에 CI와 같은 순서로 확인합니다.
 
 - 아키텍처와 기능 패키지 구성: [README Architecture](README.md#architecture)
 - 에러 처리: [ERROR_STRATEGY.md](ERROR_STRATEGY.md)
-- 공유 모듈(KMP)로 기능 옮기기: [KMP 마이그레이션 전략](docs/spec/kmp-migration-strategy-v2.md)의 기능 이동 체크리스트

@@ -1,7 +1,7 @@
 # iosApp
 
 KMP 공유 모듈(`:shared`)의 `Shared` 프레임워크를 사용하는 SwiftUI 앱이다.
-구조와 규칙은 루트 `CLAUDE.md`의 iOS 항목과 `docs/spec/kmp-migration-strategy-v2.md`를 참고한다.
+구조와 규칙은 루트 `CLAUDE.md`의 iOS 항목과 `docs-local/spec/kmp-migration-strategy-v2.md`를 참고한다.
 
 ## 요구 사항
 
